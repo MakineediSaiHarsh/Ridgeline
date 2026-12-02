@@ -34,6 +34,7 @@
     hike:{name:'Scottish hike',request:{...defaults}},
     missing:{name:'Missing measurements',request:{...defaults,chest:null}},
     budget:{name:'Under £60',request:{...defaults,budget:60}},
+    conflict:{name:'Conflicting data',request:{...defaults,conflict:true}},
     stale:{name:'Stale availability',request:{...defaults,freshness:'stale'}},
     retailer:{name:'Retailer access',request:{...defaults,retailers:true}}
   };

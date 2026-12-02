@@ -1,5 +1,6 @@
 (function(root){
   'use strict';
+  function friendlyDate(iso){return new Date(iso+'T00:00:00Z').toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'short',timeZone:'UTC'}).replace(',','');}
   const stateRank={met:0,unknown:1,not_met:2};
   function combine(states){return states.includes('not_met')?'not_met':states.includes('unknown')?'unknown':'met';}
   function normalise(input){
@@ -54,8 +55,8 @@
       else if(!coverage){deliveryState='not_met';reason='The mock delivery service covers Glasgow areas G1, G2 and G3 only.';}
       else if(!r.size){deliveryState='unknown';reason='A requested size is needed to validate this delivery option.';}
       else if(stockState==='not_met'){deliveryState='not_met';reason='No stock of the requested size is available at this merchant.';}
-      else {deliveryState=offer.arrival<=r.deadline?'met':'not_met';reason='Mock estimated arrival '+offer.arrival+'; requested by '+r.deadline+'. This is not a delivery guarantee.';}
-      checks.push(check('delivery','Arrival deadline',deliveryState,reason,source,'OFFER-01',{...(!r.postcode?{question:'What is the shopper’s full UK postcode?'}:{})}));
+      else {deliveryState=offer.arrival<=r.deadline?'met':'not_met';reason='Mock estimated arrival '+friendlyDate(offer.arrival)+'; requested by '+friendlyDate(r.deadline)+'. '+(offer.arrival===r.deadline?'Estimate arrives on the deadline day; no buffer. ':'')+'This is not a delivery guarantee.';}
+      checks.push(check('delivery','Arrival deadline',deliveryState,reason,source,'OFFER-01',{on_deadline:deliveryState==='met'&&offer.arrival===r.deadline,estimated_arrival:offer.arrival,...(!r.postcode?{question:'What is the shopper’s full UK postcode?'}:{})}));
     }
     return {...offer,accessible,observed_at:observedAt,age_minutes:ageMinutes,fresh,expires_at:new Date(Date.parse(observedAt)+data.offerTtlMinutes*60000).toISOString(),total,checks,state:combine(checks.map(c=>c.state)),verification_scope:'Fictional snapshot only. No reservation, purchase or live API call.'};
   }
@@ -84,7 +85,7 @@
     if((m=text.match(/chest\s*(\d{2,3})\s*cm/i))||(m=text.match(/(\d{2,3})\s*cm\s*chest/i))){patch.chest=Number(m[1]);matched.push('measurement');}
     if(/(?:chest|measurements?)\s+(?:unknown|missing)/i.test(text)){patch.chest=null;matched.push('missing measurement');}
     if((m=text.match(/\b([A-Z]{1,2}\d[A-Z\d]?\s?\d[A-Z]{2})\b/i))){patch.postcode=m[1].toUpperCase();matched.push('postcode');}
-    if((m=text.match(/\b(2026-\d{2}-\d{2})\b/))){patch.deadline=m[1];matched.push('date');}else if(/\bFriday\b/i.test(text)){patch.deadline='2026-12-04';matched.push('Friday (demo clock)');}else if(/\btomorrow\b/i.test(text)){patch.deadline='2026-12-03';matched.push('tomorrow (demo clock)');}
+    if((m=text.match(/\b(2026-\d{2}-\d{2})\b/))){patch.deadline=m[1];matched.push('date');}else if((m=text.match(/\b(\d{1,2})\s+Dec(?:ember)?(?:\s+(2026))?\b/i))){patch.deadline='2026-12-'+m[1].padStart(2,'0');matched.push('December date');}else if(/\bFriday\b/i.test(text)){patch.deadline='2026-12-04';matched.push('Friday (demo clock)');}else if(/\btomorrow\b/i.test(text)){patch.deadline='2026-12-03';matched.push('tomorrow (demo clock)');}
     if(/light (?:rain|showers)/i.test(text)){patch.weather='light';matched.push('light rain');}else if(/sustained|rainy|Scottish hike|heavy rain/i.test(text)){patch.weather='sustained';matched.push('sustained rain');}
     if(/(?:over|with) (?:a )?fleece/i.test(text)){patch.layering=true;matched.push('layering');}else if(/no fleece|without (?:a )?fleece/i.test(text)){patch.layering=false;matched.push('no fleece');}
     if(/lightweight|lighter weight/i.test(text)){patch.lightweight=true;matched.push('weight preference');}

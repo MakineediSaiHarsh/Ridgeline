@@ -37,3 +37,11 @@ Month 1 is an adoption/access gate. Month 4 is an outcome gate. If agents do not
 ## Evidence interpretation
 
 Specifications, consumer-reported experience and inference have different evidentiary roles. This demo deliberately refuses to turn a favourable review into a missing waterproof rating. A product revision conflict prevents a confirmed rain claim. Rule thresholds are invented to make the prototype testable and must be validated by category specialists before any real use.
+
+## Brand report and presentation routes
+
+`brand-report.js` derives product-data actions and purchase-path work from the same assessment. It separates missing shopper inputs from catalog defects, assigns owners and next actions, and avoids promising recommendation lift. Enabling the existing mock retailer switch re-evaluates the purchase route; it does not create real retailer access.
+
+The quick route (`?demo=quick`) takes 120 seconds at the default pace and includes the brand view. The full route (`?demo=full`, or the legacy `?demo=1`) takes 434 seconds. Both preserve the original workspace on exit and pause during manual exploration or when the tab is hidden. The README links to the user-supplied live GitHub Pages address; publishing updated repository files remains a separate deployment step.
+
+The displayed Poppy example is intentionally API-only. Poppy 1.0 sections 3.1 and 7 define `apis[].url`. Conversation channels use `agent.protocols[].endpoint`; optional authentication and extensions are not required in this minimal signed-out example. No live discovery endpoint is published by this static prototype.

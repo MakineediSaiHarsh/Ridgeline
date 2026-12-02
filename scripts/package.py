@@ -37,17 +37,20 @@ standalone = standalone.replace('<link rel="stylesheet" href="./styles.css">', '
 tour_css = (ROOT / 'tour.css').read_text(encoding='utf-8')
 assert tour_css.count('{') == tour_css.count('}'), 'Unbalanced tour CSS blocks'
 standalone = standalone.replace('<link rel="stylesheet" href="./tour.css">', '<style>\n' + tour_css + '\n</style>')
-scripts = ('catalog.js', 'engine.js', 'app.js', 'tour.js')
+enhancements_css = (ROOT / 'enhancements.css').read_text(encoding='utf-8')
+assert enhancements_css.count('{') == enhancements_css.count('}')
+standalone = standalone.replace('<link rel="stylesheet" href="./enhancements.css">', '<style>\n' + enhancements_css + '\n</style>')
+scripts = ('catalog.js', 'engine.js', 'brand-report.js', 'app.js', 'tour.js')
 for name in scripts:
     standalone = standalone.replace('  <script defer src="./' + name + '"></script>\n', '')
 inline = '\n'.join('<script>\n' + (ROOT / name).read_text(encoding='utf-8').replace('</script', '<\\/script') + '\n</script>' for name in scripts)
 standalone = standalone.replace('</body>', inline + '\n</body>')
 assert all('./'+name not in standalone for name in scripts)
-assert './styles.css' not in standalone and './tour.css' not in standalone
-html_path = OUTPUT / 'Ridgeline_Guided_Demo.html'
+assert all('./'+name not in standalone for name in ('styles.css','tour.css','enhancements.css'))
+html_path = OUTPUT / 'Ridgeline_Evaluator_Ready.html'
 html_path.write_text(standalone, encoding='utf-8')
 
-zip_path = OUTPUT / 'Ridgeline_Guided_Demo_GitHub_Pages.zip'
+zip_path = OUTPUT / 'Ridgeline_Evaluator_Ready_GitHub_Pages.zip'
 files = [p for p in ROOT.rglob('*') if p.is_file() and '__pycache__' not in p.parts]
 with zipfile.ZipFile(zip_path, 'w', zipfile.ZIP_DEFLATED) as archive:
     for path in sorted(files):
