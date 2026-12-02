@@ -1,21 +1,12 @@
 'use strict';
 // A lightweight DOM stub checks startup and event wiring, not browser layout.
-const fs=require('node:fs');
-const vm=require('node:vm');
 const assert=require('node:assert/strict');
-const path=require('node:path');
-const elements=new Map(),documentEvents={};
-function element(id){if(!elements.has(id))elements.set(id,{id,value:'',checked:false,hidden:false,innerHTML:'',textContent:'',dataset:{},listeners:{},classList:{toggle(){}},addEventListener(t,f){this.listeners[t]=f;},setAttribute(){},removeAttribute(){},focus(){},showModal(){this.open=true;},close(){this.open=false;},getBoundingClientRect(){return {left:0,right:500,top:0,bottom:500};}});return elements.get(id);}
-const nav=['studio','contract','evidence','measurement'].map(v=>{const e=element('nav-'+v);e.dataset.view=v;return e;});
-const scenarios=['hike','missing','budget','stale','retailer'].map(v=>{const e=element('scenario-'+v);e.dataset.scenario=v;return e;});
-const views=['studio','contract','evidence','measurement'].map(v=>element('view-'+v));
-const document={getElementById:element,querySelectorAll(sel){return sel==='[data-view]'?nav:sel==='[data-scenario]'?scenarios:sel==='.view'?views:[];},addEventListener(t,f){documentEvents[t]=f;},createElement(){return {click(){},remove(){}};},body:{appendChild(){}}};
-const context={document,location:{hash:''},history:{replaceState(){}},performance:{now:()=>1},setTimeout:()=>1,clearTimeout(){},console,Blob,URL,navigator:{},window:null};context.window=context;context.addEventListener=()=>{};vm.createContext(context);
-const base=path.join(__dirname,'..');
-for(const filename of ['catalog.js','engine.js','app.js'])vm.runInContext(fs.readFileSync(path.join(base,filename),'utf8'),context,{filename});
+const {createFixture}=require('./dom-fixture.js');
+const fixture=createFixture();
+const {element}=fixture;
 assert.match(element('result-grid').innerHTML,/Stormline 3L/);
 assert.match(element('result-summary').innerHTML,/Eligible/);
-function click(button){documentEvents.click({target:{closest:()=>button}});}
+function click(button){fixture.click(button.dataset);}
 function button(dataset){return {dataset};}
 click(button({scenario:'budget'}));assert.match(element('results-heading').innerHTML,/No qualifying match/);
 click(button({scenario:'missing'}));assert.match(element('decision-note').innerHTML,/chest measurement/);

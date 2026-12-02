@@ -1,101 +1,152 @@
-# Ridgeline — Brand Agent Eligibility Studio
+# Ridgeline: prove the fit, earn the shortlist
 
-A detailed, interactive prototype for Makineedi Sai Harsh’s DaVinci Commerce PM case. It explores an extension to an existing Brand Agent: explicit, evidence-backed eligibility checks for a specific shopper request.
+**An interactive prototype that shows how a brand can help a shopper's personal AI agent make a better product decision.**
 
-## Run immediately
+Built by **Makineedi Sai Harsh** for the DaVinci Commerce PM case. Ridgeline is a fictional outdoor brand. This is an independent candidate prototype, not an official DaVinci product.
 
-Open `index.html` in a modern browser. All application code and assets are included. There is no build step, package installation, API key or external font dependency. Classic JavaScript files are used, so the application also works when opened directly from disk.
+## Start with the one-click demo
 
-For an HTTP preview, run from this folder:
+Open the website and click the purple **Play demo guide** button at the top, or **Play full demo** in the welcome card.
+
+The walkthrough runs automatically for about **7 minutes** at the default reading pace. You do not need to enter a request, switch pages, open evidence or run tests yourself. The guide performs those actions and explains what to notice at each step.
+
+- **Pause / Resume:** take as much time as you need.
+- **Back / Next:** revisit a point or move ahead.
+- **Reading pace:** choose Relaxed (0.75x), Comfortable (1x) or Quick (1.5x).
+- **Explore while watching:** clicking, scrolling or editing outside the player pauses the walkthrough. Resume to return to the current guided step.
+- **Switch tabs:** the guide pauses so you do not miss anything.
+- **Exit demo:** restores the workspace you had before starting, including its request and local log.
+- **Replay:** start the complete story again.
+
+To share a link that starts the guide when the page opens, append `?demo=1` to the deployed URL:
+
+```text
+https://YOUR_USERNAME.github.io/YOUR_REPOSITORY/?demo=1
+```
+
+The guide uses on-screen explanations, without audio. No external agent or AI service is required.
+
+## What problem are we solving?
+
+A shopper asks their personal agent:
+
+> Find a jacket for a rainy Scottish hike, under £150, to wear over a fleece, arriving in Glasgow by Friday.
+
+The shopper has not named a brand. A product must match several requirements before it deserves a recommendation: rain protection, fit, total cost, available size and delivery timing.
+
+DaVinci already offers product knowledge and distribution through Product Context Memory and Brand Agent. Our proposal explores an addition: **explicit checks for the current shopping request**, with evidence and visible uncertainty.
+
+The service helps a compatible agent identify suitable Ridgeline products when it can access the catalog or service. Existing distribution is still needed for reach. The personal agent keeps the final decision; the brand does not instruct it to buy.
+
+## What have we built?
+
+This website is a working, browser-based demonstration of those checks. It evaluates six invented jackets using editable requirements, fictional product evidence and mock buying options.
+
+| Answer | What it means |
+| --- | --- |
+| **Met** | Available evidence supports this requirement. |
+| **Not met** | Available evidence shows the requirement fails. |
+| **Unknown** | Information is missing, conflicting, inaccessible or too old to confirm. |
+
+A jacket is **Eligible** only when all required checks pass. It is **Conditional** when nothing fails but at least one required check is unknown. It is **Not eligible** when a required check fails. If nothing qualifies and no unresolved candidate remains, the service says **No match**.
+
+Weight is a preference used to order otherwise comparable results. It does not silently override a requirement.
+
+## What the demo shows
+
+| Situation | What changes | Why it matters |
+| --- | --- | --- |
+| Complete Scottish-hike request | Stormline qualifies, with reasons for each check. | Shows the proposed capability. |
+| Missing chest measurement | A seemingly suitable jacket becomes conditional. | A relaxed-fit description does not prove personal fit. |
+| Budget falls to £60 | No suitable sustained-rain jacket is returned. | The service preserves requirements instead of forcing a recommendation. |
+| Offer data is three hours old | Purchase conditions become unknown. | Suitability and current purchasability are different questions. |
+| Product records conflict | Rain protection cannot be confirmed. | Contradictory evidence should be surfaced. |
+| Retailer access is unavailable | A chain fixture cannot supply a verified buying path. | Retailer data is an access dependency. |
+| Mock retailer access is enabled | RidgeFlex can qualify through a £136 chain offer. | The opportunity includes retailer purchase paths. |
+
+The guided walkthrough opens these results, their evidence and the relevant pages automatically. Every price, source and offer is fictional.
+
+## The four pages
+
+| Page | What a viewer can do |
+| --- | --- |
+| **Decision studio** | Edit the brief, try scenarios, compare results and inspect assessments. |
+| **Agent contract** | See generated JSON, its evidence trail and proposed connection examples. |
+| **Evidence library** | Inspect specifications, garment measurements, offer records and category rules. |
+| **Pilot measurement** | Understand the experiment, inspect local activity and run functional checks. |
+
+The **Compare outputs** panel explains the addition against an existing enriched experience. It does not manufacture a weak baseline or claim measured improvement.
+
+## What is real, and what is mocked?
+
+**Working:** request editing, a limited phrase parser, deterministic rules, three-state outcomes, evidence inspection, uncertainty handling, offer freshness checks, mock retailer controls, JSON exports and the automatic tour.
+
+**Invented data:** all products, prices, performance records, fit charts, stock, delivery estimates and retailer relationships. The clock is fixed at **2 December 2026, 09:00 UTC**, with a default deadline of **4 December 2026**. Rain and fit thresholds are illustrative rather than real product or safety guidance.
+
+**Production work still required:** a backend, validated rules, authorised integrations, agent discovery and sessions, and independent measurement. This static website is not a working MCP server, Poppy implementation, personal-agent connection or checkout.
+
+The Poppy example uses reserved `ridgeline.example` endpoints. It is not a live discovery file. The dashboard contains no real recommendation uplift, conversion or sales attribution. Its log records only actions in this browser tab.
+
+See [ARCHITECTURE.md](./ARCHITECTURE.md) for the production boundary and experiment.
+
+## Run locally
+
+Open `index.html` in a modern browser. No installation, build step, API key or external font is needed. All code and graphics are included.
+
+Alternatively, from this folder:
 
 ```sh
 python -m http.server 8080 --bind 127.0.0.1
 ```
 
-Then open `http://127.0.0.1:8080`.
+Open `http://127.0.0.1:8080`.
 
 ## Deploy on GitHub Pages
 
-1. Create a GitHub repository, for example `ridgeline-decision-studio`.
-2. Upload the **contents** of this folder to the repository root. `index.html` must be at the publishing root, alongside `styles.css`, `catalog.js`, `engine.js`, `app.js`, and `assets/`.
-3. Commit to `main`.
-4. Go to **Settings → Pages → Build and deployment**.
-5. Set **Source → Deploy from a branch**, **Branch → main**, and **Folder → /(root)**. Save.
-6. Wait for the Pages deployment to finish. GitHub displays the published address, typically `https://YOUR_USERNAME.github.io/ridgeline-decision-studio/`.
+1. Create a GitHub repository.
+2. Extract the ZIP and upload its **contents** to the repository root. `index.html`, `styles.css`, `tour.css`, `catalog.js`, `engine.js`, `app.js`, `tour.js` and `assets/` belong together.
+3. Commit the files to `main`.
+4. Open **Settings > Pages > Build and deployment**.
+5. Choose **Deploy from a branch**, then **main** and **/(root)**. Save.
+6. Once deployment finishes, use the address displayed by GitHub. Put it on the separate prototype slide requested by the case.
 
-All asset URLs are relative, so a repository project URL works without a base-path change. The `.nojekyll` file is included. The project does not require a GitHub Actions workflow or a custom domain. Do not upload only the ZIP to the repository: extract it and upload the files.
+Asset paths are relative, so repository URLs work without a base-path change. A `.nojekyll` file is included. Upload extracted files rather than only uploading the ZIP.
 
-Official deployment reference: https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site
+Official instructions: https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site
 
-## Five-minute evaluator walkthrough
+## Files and customisation
 
-1. **Scottish hike:** one jacket qualifies. Inspect Stormline’s evidence, rule definitions, timestamps and purchase path.
-2. **Missing measurements:** a relaxed-cut description cannot prove individual fit. The output becomes conditional.
-3. **Under £60:** the inexpensive packaway fails the sustained-rain rule. No matching jacket is returned; the requirements are not relaxed.
-4. **Stale availability:** rain and fit suitability stay separate from unverified purchase conditions. Stock and delivery are never confirmed from an expired snapshot.
-5. **Retailer access:** RidgeFlex is unavailable direct. A mock chain offer becomes usable only when the authorised-access fixture is enabled.
-6. **Agent contract:** inspect actual JSON from the local engine, a proposed tool schema, a Poppy discovery example and a local execution trace.
-7. **Evidence library:** inspect the invented specifications, garment charts, commerce records, review context and rule versions.
-8. **Pilot measurement:** run functional scenario checks and explain the proposed baseline experiment. No business lift is fabricated.
+| File | Purpose |
+| --- | --- |
+| `index.html` | App structure, inputs, welcome panel and demo player |
+| `styles.css` | Main design and responsive layout |
+| `tour.css` | Demo player, highlighted controls and focus states |
+| `catalog.js` | Fictional products, evidence, rules and scenarios |
+| `engine.js` | Validation, eligibility rules and response generation |
+| `app.js` | Page interactions and the bridge used by the tour |
+| `tour.js` | Automatic walkthrough, explanations, pacing and controls |
+| `tests/` | Domain, application and tour checks |
+| `scripts/package.py` | Optional ZIP and standalone-HTML packaging |
 
-Put the deployed URL on the separate prototype slide requested by the case. Useful direct links are `#studio`, `#contract`, `#evidence` and `#measurement`.
+To change narration or reading times, edit the `steps` array in `tour.js`. Each step has a title, explanation, takeaway, target and duration. The default full route takes 414 seconds, or about 7 minutes.
 
-## What is functional
+No requests are sent and no analytics are installed. The local log stays in memory and clears on refresh. Use fictional shopper inputs during presentations.
 
-- Structured shopper inputs and a deliberately limited phrase parser.
-- Six fictional products and explicit Met / Not met / Unknown checks.
-- Product suitability separate from merchant purchase-path validity.
-- Total cost including VAT and mock shipping, variant stock, deadline, supported destination and offer age.
-- Optional mock retailer access, stale snapshots and conflicting product evidence.
-- Evidence inspection, source/rule IDs, conditional follow-up questions and no-match outcomes.
-- Soft weight preference used for ranking, not hidden exclusion.
-- JSON downloads, a request/response inspector, evidence search, local run logging and built-in scenario checks.
-- Responsive layout, keyboard-operable controls, native modal dialogs and reduced-motion support.
+## Verification
 
-## What is simulated or deliberately absent
-
-Every product, specification, price, inventory value, delivery estimate, measurement chart and evidence record is invented. The clock is fixed at **2 December 2026, 09:00 UTC**. Default arrival is 4 December 2026. Offer freshness is assessed against the frozen clock, not the viewer’s current date.
-
-The rain and fit thresholds are illustrative policies, not universal outdoor or sizing guidance. The fictional rain rule uses rating, seams and hood; the fictional fit rule adds clearance to the shopper’s chest measurement. No cross-brand size prediction is made.
-
-There is no LLM, live personal-agent connection, Poppy session implementation, actual MCP server, retailer API, stock reservation, checkout, real recommendation uplift or sales attribution. Static GitHub Pages hosting cannot serve an MCP backend. See `ARCHITECTURE.md` for the production boundary.
-
-The Poppy example uses the reserved `ridgeline.example` domain and is not published as a live `/.well-known/poppy.json` file. It must not be described as a working Muse integration.
-
-## Testing
-
-Node.js 18+ is sufficient; there are no test dependencies:
+With Node.js 18 or later:
 
 ```sh
 node tests/engine.test.js
 node tests/app-smoke.test.js
+node tests/tour.test.js
 ```
 
-The browser’s **Pilot measurement → Run scenario checks** provides a smaller, evaluator-friendly functional check suite. These are rule checks, not experiments on real shopping agents.
+Domain checks exercise the product rules. Smoke checks use a DOM stub; they do not replace visual browser testing. Browser preview was unavailable in the creation environment, so review desktop and mobile presentation after deployment.
 
-## Modify the prototype
-
-| File | Purpose |
-| --- | --- |
-| `index.html` | Application shell, shopper form and accessible dialogs |
-| `styles.css` | Layout, purple visual theme, responsive and print styles |
-| `catalog.js` | Fictional products, evidence, rules, defaults and scenarios |
-| `engine.js` | Pure validation, eligibility logic, offer checks, parser and agent response |
-| `app.js` | UI rendering, interactions, JSON exports and local demonstration log |
-| `tests/engine.test.js` | Domain regression tests |
-| `assets/mark.svg` | Self-contained brand mark |
-
-No requests are sent and no analytics are installed. The run log is kept in memory only and is cleared on refresh. A downloaded log contains the structured inputs used in that tab; use fictional shopper inputs during a presentation.
-
-## Attribution and scope
-
-Independent candidate prototype by **Makineedi Sai Harsh**. Ridgeline is fictional. DaVinci Commerce is the case context; this is not an official DaVinci product or an assertion about an undisclosed gap in its production implementation.
-
-References for context, not endorsements:
+## Context references
 
 - DaVinci Brand Agent: https://davincicommerce.ai/brand-agent/
 - DaVinci Agentic BrandStore: https://davincicommerce.ai/agentic-brandstore/
-- Poppy specification: https://personalagentprotocol.org/docs/1.0/spec
+- Personal Agent Protocol: https://personalagentprotocol.org/docs/1.0/spec
 - Sierra, Releasing Poppy: https://sierra.ai/blog/releasing-poppy
-
-The DOM-stub smoke test checks startup, view switching and interaction wiring. It does not verify rendered browser layout. Browser preview was unavailable in the creation environment; review the desktop and mobile layout after deployment.

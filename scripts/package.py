@@ -34,16 +34,20 @@ OUTPUT.mkdir(exist_ok=True)
 mark = 'data:image/svg+xml;base64,' + base64.b64encode((ROOT / 'assets/mark.svg').read_bytes()).decode()
 standalone = html.replace('href="./assets/mark.svg"', 'href="' + mark + '"').replace('src="./assets/mark.svg"', 'src="' + mark + '"')
 standalone = standalone.replace('<link rel="stylesheet" href="./styles.css">', '<style>\n' + css + '\n</style>')
-scripts = ('catalog.js', 'engine.js', 'app.js')
+tour_css = (ROOT / 'tour.css').read_text(encoding='utf-8')
+assert tour_css.count('{') == tour_css.count('}'), 'Unbalanced tour CSS blocks'
+standalone = standalone.replace('<link rel="stylesheet" href="./tour.css">', '<style>\n' + tour_css + '\n</style>')
+scripts = ('catalog.js', 'engine.js', 'app.js', 'tour.js')
 for name in scripts:
     standalone = standalone.replace('  <script defer src="./' + name + '"></script>\n', '')
 inline = '\n'.join('<script>\n' + (ROOT / name).read_text(encoding='utf-8').replace('</script', '<\\/script') + '\n</script>' for name in scripts)
 standalone = standalone.replace('</body>', inline + '\n</body>')
-assert './app.js' not in standalone and './styles.css' not in standalone
-html_path = OUTPUT / 'Ridgeline_Decision_Studio.html'
+assert all('./'+name not in standalone for name in scripts)
+assert './styles.css' not in standalone and './tour.css' not in standalone
+html_path = OUTPUT / 'Ridgeline_Guided_Demo.html'
 html_path.write_text(standalone, encoding='utf-8')
 
-zip_path = OUTPUT / 'Ridgeline_GitHub_Pages.zip'
+zip_path = OUTPUT / 'Ridgeline_Guided_Demo_GitHub_Pages.zip'
 files = [p for p in ROOT.rglob('*') if p.is_file() and '__pycache__' not in p.parts]
 with zipfile.ZipFile(zip_path, 'w', zipfile.ZIP_DEFLATED) as archive:
     for path in sorted(files):
