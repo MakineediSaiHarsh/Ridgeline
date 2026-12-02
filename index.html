@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="An interactive PM case prototype: evidence-backed eligibility checks for shopping agents. Fictional products and simulated integrations.">
+  <meta name="theme-color" content="#321569">
+  <title>Ridgeline | Brand Agent Eligibility Studio</title>
+  <link rel="icon" href="./assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+  <script defer src="./catalog.js"></script>
+  <script defer src="./engine.js"></script>
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to workspace</a>
+  <aside class="sidebar">
+    <a href="#studio" class="brand" aria-label="Ridgeline Decision Studio"><img src="./assets/mark.svg" alt=""><span>RIDGELINE<span class="brand-sub">Brand Agent Studio</span></span></a>
+    <div class="sidebar-label">WORKSPACE</div>
+    <nav aria-label="Workspace"><button class="nav-item active" data-view="studio"><span aria-hidden="true">◈</span> Decision studio</button><button class="nav-item" data-view="contract"><span aria-hidden="true">⌘</span> Agent contract</button><button class="nav-item" data-view="evidence"><span aria-hidden="true">▤</span> Evidence library</button><button class="nav-item" data-view="measurement"><span aria-hidden="true">▥</span> Pilot measurement</button></nav>
+    <div class="sidebar-story"><span class="eyebrow">THE PRODUCT THESIS</span><p>Turn shopper requirements into product matches an agent can inspect.</p><span class="small-light">Built on existing product knowledge. Evaluated for each request.</span></div>
+    <div class="sidebar-footer"><div class="avatar">SH</div><div><strong>Sai Harsh</strong><span>PM case study · December 2026</span></div></div>
+  </aside>
+  <div class="workspace">
+    <header class="topbar"><div><span class="breadcrumb">Ridgeline Outdoor</span><span class="crumb-slash">/</span><strong id="view-title">Decision studio</strong></div><div class="topbar-right"><span class="environment">CASE PROTOTYPE</span><button class="button small ghost" id="tour-button">Demo guide</button></div></header>
+    <div class="demo-banner"><strong>Fictional demo</strong><span>6 mock jackets · frozen clock: 2 Dec 2026, 09:00 UTC · no live agents, stock or purchases</span><button id="about-button" class="text-button">What is simulated?</button></div>
+    <main id="main" tabindex="-1">
+      <section id="view-studio" class="view">
+        <div class="hero"><div><div class="eyebrow">BRAND AGENT ELIGIBILITY CHECKS</div><h1>Prove the fit.<br><span>Earn the shortlist.</span></h1><p>For an unbranded shopping request, find the products that meet the need—and show the evidence behind every check.</p></div><div class="hero-art" aria-hidden="true"><svg viewBox="0 0 310 180"><path d="M9 165 99 35 151 114 207 21 302 165Z" fill="#e5dafb"/><path d="m99 35-27 67 29-12 19 20ZM207 21l-36 89 38-21 28 21Z" fill="#fff"/><path d="m9 165 107-49 52 49 38-44 96 44Z" fill="#c8b4f0"/><rect x="151" y="45" width="137" height="75" rx="13" fill="#fff" stroke="#8d64d4"/><circle cx="176" cy="70" r="10" fill="#d5efe3"/><path d="m171 70 4 4 7-8" fill="none" stroke="#267153" stroke-width="2"/><rect x="193" y="65" width="72" height="5" rx="2" fill="#49237d"/><rect x="168" y="90" width="95" height="4" rx="2" fill="#d9cde9"/><rect x="168" y="101" width="72" height="4" rx="2" fill="#d9cde9"/></svg></div></div>
+        <div class="scenario-strip"><span class="eyebrow">TRY A SCENARIO</span><div class="scenario-buttons"><button data-scenario="hike" class="scenario active">Scottish hike</button><button data-scenario="missing" class="scenario">Missing measurements</button><button data-scenario="budget" class="scenario">Under £60</button><button data-scenario="stale" class="scenario">Stale availability</button><button data-scenario="retailer" class="scenario">Retailer access</button></div></div>
+        <div class="studio-grid">
+          <form class="request-panel panel" id="request-form">
+            <div class="panel-heading"><div><span class="eyebrow">SHOPPER BRIEF</span><h2>What does the shopper need?</h2></div><span class="step-pill">INPUT</span></div>
+            <label for="query">Shopping request</label><textarea id="query" rows="5"></textarea><button type="button" class="button ghost full" id="parse-button">Apply supported details</button><p class="field-hint" id="parse-note">Demo phrase parser, not an LLM. Structured fields below are the evaluation inputs.</p>
+            <div class="form-divider"><span>REVIEW REQUIREMENTS</span></div>
+            <div class="field-grid"><div><label for="budget">Total budget (£)</label><input id="budget" type="number" min="1" max="2000" step="1" value="150" required><span class="field-hint">Includes mock delivery + VAT</span></div><div><label for="size">Requested size</label><select id="size"><option value="">Not specified</option><option>S</option><option selected>M</option><option>L</option></select></div></div>
+            <div class="field-grid"><div><label for="chest">Chest (cm)</label><input id="chest" type="number" min="60" max="160" placeholder="Unknown" value="100"><span class="field-hint">Leave blank to test uncertainty</span></div><div><label for="postcode">UK postcode</label><input id="postcode" type="text" maxlength="10" placeholder="Unknown" value="G1 1AA" autocomplete="off"></div></div>
+            <div class="field-grid"><div><label for="deadline">Arrive by</label><input id="deadline" type="date" value="2026-12-04" min="2026-12-02" required></div><div><label for="weather">Rain exposure</label><select id="weather"><option value="sustained">Sustained rain</option><option value="light">Light rain</option></select></div></div>
+            <label class="checkbox-label"><input id="layering" type="checkbox" checked><span>Must fit over a fleece</span></label><label class="checkbox-label"><input id="lightweight" type="checkbox" checked><span>Prefer lighter weight <small>Soft preference</small></span></label>
+            <details class="advanced"><summary>Data &amp; channel controls</summary><label class="checkbox-label"><input id="retailers" type="checkbox"><span>Enable mock chain data access</span></label><p class="field-hint">Represents authorised access already granted. It does not connect to a real retailer.</p><label for="freshness">Offer snapshot</label><select id="freshness"><option value="fresh">Within 30-minute freshness policy</option><option value="stale">Stale: observed 3 hours earlier</option></select><label class="checkbox-label"><input id="conflict" type="checkbox"><span>Inject conflicting Stormline rain evidence</span></label></details>
+            <button class="button primary full evaluate" type="submit">Evaluate 6 jackets <span aria-hidden="true">✦</span></button><div id="form-error" class="form-error" role="alert"></div><p class="field-hint">No personal information leaves this page. Use fictional measurements for the demo.</p>
+          </form>
+          <div class="results-area"><div id="results-heading"></div><div id="result-summary" aria-live="polite"></div><div id="result-toolbar"></div><div id="result-grid" class="product-grid"></div><div id="decision-note" class="decision-note"></div></div>
+        </div>
+      </section>
+      <section id="view-contract" class="view" hidden></section>
+      <section id="view-evidence" class="view" hidden></section>
+      <section id="view-measurement" class="view" hidden></section>
+    </main>
+    <footer class="page-footer"><span>Independent candidate prototype · Makineedi Sai Harsh</span><span>DaVinci is the case context. This is not an official DaVinci product.</span></footer>
+  </div>
+  <dialog id="detail-dialog"><div class="dialog-shell"><div class="dialog-header"><div id="dialog-heading"></div><button class="icon-button" id="close-dialog" aria-label="Close dialog">✕</button></div><div id="dialog-content"></div></div></dialog>
+  <div id="toast" role="status" class="toast" hidden></div>
+  <noscript><div class="noscript">Enable JavaScript to run the local eligibility prototype.</div></noscript>
+</body>
+</html>
